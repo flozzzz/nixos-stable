@@ -48,8 +48,8 @@
     neovim
     vim
     lazarus
-    openjdk25
     openjdk21
+    openjdk25
     # Terminal / TUI / shell tools
     btop
     fastfetch

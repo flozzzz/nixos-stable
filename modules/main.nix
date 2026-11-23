@@ -1,5 +1,6 @@
 {
   imports = [
+    ./printers.nix
     ./bluetooth.nix
     ./bootloader.nix
     ./fonts.nix

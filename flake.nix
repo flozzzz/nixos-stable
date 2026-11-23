@@ -4,6 +4,8 @@
   inputs = {
   nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
   nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+  
+  opencode.url = "github:GutMutCode/opencode-nix";
 
   tg-ws-proxy = {
      url = "github:dmfrpro/tg-ws-proxy-flake";
@@ -36,7 +38,7 @@
 
 };
  
-  outputs = { self, nixpkgs, nixpkgs-unstable, quickshell, home-manager, caelestia-shell, spicetify-nix, prismlauncher, tg-ws-proxy, ... }@inputs:
+  outputs = { self, nixpkgs, nixpkgs-unstable, quickshell, home-manager, caelestia-shell, spicetify-nix, prismlauncher, tg-ws-proxy, opencode, ... }@inputs:
   let
     system = "x86_64-linux";
     spicePkgs = spicetify-nix.legacyPackages.${system};
@@ -54,6 +56,8 @@
         home-manager.nixosModules.home-manager
         tg-ws-proxy.nixosModules.tg-ws-proxy
         {
+	  nixpkgs.overlays = [ opencode.overlays.default ];          
+
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
           home-manager.backupFileExtension = "backup";
@@ -66,6 +70,7 @@
             caelestia-shell.packages.${system}.with-cli
 	    qsPkg
 	    prismlauncher.packages.${system}.prismlauncher
+	    pkgs.opencode
           ];
 
           imports = [
