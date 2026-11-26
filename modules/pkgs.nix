@@ -44,6 +44,7 @@
 
     # Development / programming
     python3
+    go
     gcc
     neovim
     vim
@@ -87,9 +88,9 @@
     vesktop
 
     # Wine / Windows compatibility
-    wineWow64Packages.stable
-    winetricks
   ] ++ [
+    pkgs-unstable.winetricks
+    pkgs-unstable.wineWow64Packages.staging
     pkgs-unstable.antigravity-cli
   ];
 }
