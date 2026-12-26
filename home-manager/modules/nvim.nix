@@ -12,6 +12,7 @@
     extraPackages = with pkgs; [
       lua-language-server
       nixd
+      gopls
       gcc
       ripgrep
       fd

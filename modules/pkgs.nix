@@ -32,6 +32,7 @@
     unrar
     dnsutils
     traceroute
+    p7zip
 
     # Device / phone / filesystem helpers
     usbmuxd

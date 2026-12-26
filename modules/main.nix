@@ -11,7 +11,7 @@
     ./power.nix
     ./sddm.nix
     ./sound.nix    
-    ./virt-manager.nix
+#    ./virt-manager.nix
     ./hardware.nix
     ./docker.nix
   ];

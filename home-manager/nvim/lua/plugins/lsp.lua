@@ -48,8 +48,7 @@ return {
       -- Extend default capabilities with nvim-cmp's capabilities
       local capabilities = vim.lsp.protocol.make_client_capabilities()
       capabilities = vim.tbl_deep_extend("force", capabilities, require("cmp_nvim_lsp").default_capabilities())
-
-      -- List of servers to install by default
+      -- LSP Servers
       local servers = {
         lua_ls = {
           settings = {
@@ -60,21 +59,25 @@ return {
           },
         },
         pylsp = {},
+        gopls = {},
       }
 
+      -- Configure capabilities and servers
+      for server_name, server_config in pairs(servers) do
+        vim.lsp.config(server_name, vim.tbl_deep_extend("force", {
+          capabilities = capabilities,
+        }, server_config))
+      end
+
+      -- Mason
       require("mason").setup()
 
       require("mason-lspconfig").setup({
-        ensure_installed = vim.tbl_keys(servers),
-        handlers = {
-          function(server_name)
-            local server = servers[server_name] or {}
-            -- This handles overriding only values explicitly passed in the `servers` table above
-            server.capabilities = vim.tbl_deep_extend("force", {}, capabilities, server.capabilities or {})
-            require("lspconfig")[server_name].setup(server)
-          end,
-        },
+        automatic_enable = false,
       })
+
+      -- Enable LSP servers
+      vim.lsp.enable(vim.tbl_keys(servers))
     end,
   },
   {
